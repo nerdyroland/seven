@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Seven — My Pearl</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #10080d;
+    color: #f8e8eb;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ---------- BACKGROUND ---------- */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(142, 52, 84, 0.25), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(180, 113, 130, 0.15), transparent 30%),
+        linear-gradient(135deg, #10080d, #1b0c14, #0c070a);
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px);
+    background-size: 80px 80px;
+}
+
+/* ---------- FLOATING PARTICLES ---------- */
+
+.particle {
+    position: fixed;
+    color: rgba(255, 190, 207, 0.55);
+    font-size: 15px;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ---------- NAVIGATION ---------- */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px;
+    text-align: center;
+    z-index: 10;
+    background: rgba(16, 8, 13, 0.55);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 190, 207, 0.08);
+}
+
+nav a {
+    color: #eec8d2;
+    text-decoration: none;
+    margin: 0 18px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 15px #ff9eb8;
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 25px 80px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.small-title {
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    color: #dca9b8;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(90px, 17vw, 190px);
+    font-weight: 400;
+    color: #f7d9df;
+    text-shadow:
+        0 0 20px rgba(255, 150, 180, 0.25),
+        0 0 60px rgba(255, 100, 150, 0.15);
+}
+
+.hero-line {
+    width: 90px;
+    height: 1px;
+    background: #c9879b;
+    margin: 25px auto;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.5;
+    color: #ead0d6;
+}
+
+.scroll {
+    margin-top: 60px;
+    color: #ad7788;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* ---------- SECTIONS ---------- */
+
+section {
+    min-height: 80vh;
+    padding: 130px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.section-inner {
+    max-width: 850px;
+    width: 100%;
+    text-align: center;
+}
+
+.section-number {
+    font-size: 11px;
+    color: #a96c7e;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 400;
+    color: #f5dce1;
+    margin-bottom: 35px;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: #b47789;
+    margin: 0 auto 40px;
+}
+
+.story {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 29px);
+    line-height: 1.8;
+    color: #ddc5ca;
+}
+
+.highlight {
+    color: #f0a8bc;
+    font-style: italic;
+}
+
+.pearl {
+    color: #f5d7df;
+    text-shadow: 0 0 20px rgba(255, 180, 200, 0.25);
+}
+
+/* ---------- SEVEN REASONS ---------- */
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 50px;
+}
+
+.reason {
+    padding: 30px 20px;
+    border: 1px solid rgba(232, 170, 188, 0.15);
+    background: rgba(255, 255, 255, 0.025);
+    transition: 0.4s;
+}
+
+.reason:hover {
+    transform: translateY(-8px);
+    border-color: rgba(232, 170, 188, 0.4);
+    background: rgba(255, 180, 200, 0.05);
+}
+
+.reason span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #d993a8;
+    margin-bottom: 10px;
+}
+
+.reason p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+/* ---------- QUOTE ---------- */
+
+.quote-section {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.35;
+    font-style: italic;
+    color: #f0d9df;
+}
+
+.quote::before {
+    content: "“";
+    font-size: 100px;
+    color: #b86f84;
+    display: block;
+    height: 70px;
+}
+
+/* ---------- INTERACTIVE ---------- */
+
+.secret-box {
+    margin: 50px auto 0;
+    max-width: 550px;
+    padding: 45px 30px;
+    border: 1px solid rgba(231, 170, 188, 0.2);
+    background: rgba(255,255,255,0.025);
+}
+
+.secret-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: 1px solid #c8899c;
+    background: transparent;
+    color: #f1d5dc;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #c8899c;
+    color: #160a0f;
+    box-shadow: 0 0 30px rgba(200, 137, 156, 0.35);
+}
+
+#secret {
+    display: none;
+    margin-top: 30px;
+    color: #f2b7c7;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- FINAL ---------- */
+
+.final {
+    min-height: 100vh;
+}
+
+.final h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 11vw, 120px);
+}
+
+.signature {
+    margin-top: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #c895a3;
+}
+
+.footer {
+    text-align: center;
+    padding: 40px;
+    color: #674651;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 600px) {
+
+    nav a {
+        margin: 0 7px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    section {
+        padding: 100px 20px;
+    }
+
+    .reasons {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- Floating particles -->
+<div id="particles"></div>
+
+<nav>
+    <a href="#beginning">Beginning</a>
+    <a href="#seven">Seven</a>
+    <a href="#reasons">Seven Reasons</a>
+    <a href="#ending">Always</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="beginning">
+    <div class="hero-content">
+
+        <div class="small-title">
+            Written for one person
+        </div>
+
+        <h1>Seven</h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            There are some feelings that refuse to remain
+            ordinary words.
+            This is my attempt to give mine a place to exist.
+        </p>
+
+        <div class="scroll">
+            ↓ keep reading ↓
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT SEVEN -->
+
+<section id="seven">
+    <div class="section-inner">
+
+        <div class="section-number">01 — HER</div>
+
+        <h2>My Pearl</h2>
+
+        <div class="divider"></div>
+
+        <div class="story">
+
+            <p>
+                Seven, I don't think you realize what you have become
+                to me.
+            </p>
+
+            <br>
+
+            <p>
+                Somewhere between the conversations, the little moments,
+                the laughter and the silence, you became something
+                I could no longer describe as simply important.
+            </p>
+
+            <br>
+
+            <p>
+                You became a feeling.
+            </p>
+
+            <br>
+
+            <p>
+                The kind that sits quietly in my chest and somehow
+                manages to make the entire world feel different.
+            </p>
+
+            <br>
+
+            <p>
+                If I had to give that feeling a name,
+                I would call it <span class="highlight">incandescent</span>.
+            </p>
+
+            <br>
+
+            <p>
+                Because that is what you feel like to me.
+                Something quietly burning.
+                Something impossible to ignore.
+                Something beautiful enough to illuminate
+                places inside me I didn't know were dark.
+            </p>
+
+            <br>
+
+            <p>
+                You are, in every way that matters to me,
+                <span class="pearl">my Pearl</span>.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- QUOTE -->
+
+<section class="quote-section">
+
+    <div class="section-inner">
+
+        <div class="quote">
+            If the universe gave me a thousand chances
+            to meet you again,
+            I think my heart would recognize you
+            every single time.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEVEN REASONS -->
+
+<section id="reasons">
+
+    <div class="section-inner">
+
+        <div class="section-number">02 — SEVEN</div>
+
+        <h2>Seven Reasons</h2>
+
+        <div class="divider"></div>
+
+        <div class="reasons">
+
+            <div class="reason">
+                <span>01</span>
+                <p>
+                    Because your presence can turn an ordinary
+                    moment into something I'll remember.
+                </p>
+            </div>
+
+            <div class="reason">
+                <span>02</span>
+                <p>
+                    Because there is something about you that
+                    my heart seems determined to notice.
+                </p>
+            </div>
+
+            <div class="reason">
+                <span>03</span>
+                <p>
+                    Because your smile has a way of making
+                    everything feel a little lighter.
+                </p>
+            </div>
+
+            <div class="reason">
+                <span>04</span>
+                <p>
+                    Because I could listen to you talk about
+                    the smallest things and still want more.
+                </p>
+            </div>
+
+            <div class="reason">
+                <span>05</span>
+                <p>
+                    Because you somehow became important to me
+                    without ever asking to be.
+                </p>
+            </div>
+
+            <div class="reason">
+                <span>06</span>
+                <p>
+                    Because when I think about the people
+                    who matter, somehow you are there.
+                </p>
+            </div>
+
+            <div class="reason">
+                <span>07</span>
+                <p>
+                    And because, Seven, seven reasons will
+                    never be enough.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEEP MESSAGE -->
+
+<section>
+
+    <div class="section-inner">
+
+        <div class="section-number">03 — THE TRUTH</div>
+
+        <h2>What I Can't Say Easily</h2>
+
+        <div class="divider"></div>
+
+        <div class="story">
+
+            <p>
+                I don't know exactly when it happened.
+            </p>
+
+            <br>
+
+            <p>
+                Maybe feelings don't arrive with announcements.
+                Maybe they simply grow quietly,
+                day after day,
+                until one day you realize they have
+                taken up an entire room inside you.
+            </p>
+
+            <br>
+
+            <p>
+                That's what happened with you.
+            </p>
+
+            <br>
+
+            <p>
+                I started noticing the little things.
+                The way your presence changes a room.
+                The way certain thoughts somehow lead back to you.
+                The way hearing your name can make an ordinary
+                moment feel strangely significant.
+            </p>
+
+            <br>
+
+            <p>
+                And somewhere along the way,
+                you stopped being just someone I cared about.
+            </p>
+
+            <br>
+
+            <p>
+                You became someone my heart makes space for
+                without being asked.
+            </p>
+
+            <br>
+
+            <p>
+                My Pearl,
+                I don't want to reduce what I feel for you
+                to a simple sentence.
+            </p>
+
+            <br>
+
+            <p>
+                Because it isn't simple.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTERACTIVE SECRET -->
+
+<section>
+
+    <div class="section-inner">
+
+        <div class="section-number">04 — A SECRET</div>
+
+        <h2>Press This</h2>
+
+        <div class="divider"></div>
+
+        <div class="secret-box">
+
+            <p>
+                There is something I haven't said yet.
+            </p>
+
+            <button onclick="revealSecret()">
+                Open it
+            </button>
+
+            <div id="secret">
+                <p>
+                    If you ever wonder whether someone can
+                    genuinely feel something incredibly deep
+                    for you...
+                </p>
+
+                <br>
+
+                <p>
+                    Don't wonder.
+                </p>
+
+                <br>
+
+                <p>
+                    Somewhere in this world,
+                    there is a heart that looks at you
+                    and thinks:
+                    <span class="pearl">that's my Pearl.</span>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENDING -->
+
+<section class="final" id="ending">
+
+    <div class="section-inner">
+
+        <div class="section-number">05 — ALWAYS</div>
+
+        <h2>For Seven</h2>
+
+        <div class="divider"></div>
+
+        <div class="story">
+
+            <p>
+                I don't know where every road leads.
+            </p>
+
+            <br>
+
+            <p>
+                I don't know what tomorrow will look like.
+            </p>
+
+            <br>
+
+            <p>
+                But I know that meeting you has changed
+                something in me.
+            </p>
+
+            <br>
+
+            <p>
+                And maybe that's what makes certain people
+                so extraordinary.
+            </p>
+
+            <br>
+
+            <p>
+                They don't simply enter your life.
+            </p>
+
+            <br>
+
+            <p>
+                They leave a little light behind.
+            </p>
+
+            <br>
+
+            <p>
+                Seven,
+                you are that light to me.
+            </p>
+
+            <br>
+
+            <p>
+                Rare.
+                Beautiful.
+                Impossible to replace.
+            </p>
+
+            <br>
+
+            <p>
+                <span class="pearl">My Pearl.</span>
+            </p>
+
+            <br>
+
+            <p>
+                And if these words ever reach you,
+                I hope you understand just one thing:
+            </p>
+
+            <br>
+
+            <p>
+                You are cared for more deeply
+                than these words could ever completely explain.
+            </p>
+
+        </div>
+
+        <div class="signature">
+            — from someone who feels far too much,
+            and wouldn't change it.
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="footer">
+    made with words, feelings & a little bit of madness ♡
+</div>
+
+
+<script>
+
+/* ---------- FLOATING HEARTS ---------- */
+
+const particles = ["♡", "✦", "·", "♥", "✧"];
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.innerHTML =
+        particles[Math.floor(Math.random() * particles.length)];
+
+    particle.style.left =
+        Math.random() * 100 + "vw";
+
+    particle.style.animationDuration =
+        (8 + Math.random() * 12) + "s";
+
+    particle.style.fontSize =
+        (8 + Math.random() * 15) + "px";
+
+    particle.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    document.getElementById("particles")
+        .appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 22000);
+}
+
+setInterval(createParticle, 700);
+
+
+/* ---------- SECRET MESSAGE ---------- */
+
+function revealSecret() {
+
+    const secret = document.getElementById("secret");
+
+    if (secret.style.display === "block") {
+
+        secret.style.display = "none";
+
+    } else {
+
+        secret.style.display = "block";
+
+        createHeartBurst();
+    }
+}
+
+
+/* ---------- HEART BURST ---------- */
+
+function createHeartBurst() {
+
+    const symbols = ["♡", "♥", "✦", "✧"];
+
+    for (let i = 0; i < 18; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.position = "fixed";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.zIndex = "20";
+        heart.style.pointerEvents = "none";
+        heart.style.color = "#f2a7bb";
+        heart.style.fontSize = "20px";
+
+        document.body.appendChild(heart);
+
+        const angle =
+            Math.random() * Math.PI * 2;
+
+        const distance =
+            80 + Math.random() * 180;
+
+        const x =
+            Math.cos(angle) * distance;
+
+        const y =
+            Math.sin(angle) * distance;
+
+        heart.animate(
+            [
+                {
+                    transform: "translate(-50%, -50%) scale(0)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translate(calc(-50% + ${x}px),
+                         calc(-50% + ${y}px))
+                         scale(1.5)`,
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 1200 + Math.random() * 700,
+                easing: "cubic-bezier(.17,.67,.35,1)"
+            }
+        );
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2000);
+    }
+}
+
+
+/* ---------- CLICK ANYWHERE ---------- */
+
+document.addEventListener("click", function(e) {
+
+    if (e.target.tagName === "BUTTON") return;
+
+    const sparkle = document.createElement("div");
+
+    sparkle.innerHTML = "✦";
+
+    sparkle.style.position = "fixed";
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+    sparkle.style.color = "#f2a7bb";
+    sparkle.style.pointerEvents = "none";
+    sparkle.style.zIndex = "50";
+
+    document.body.appendChild(sparkle);
+
+    sparkle.animate(
+        [
+            {
+                transform: "scale(0) translateY(0)",
+                opacity: 1
+            },
+            {
+                transform: "scale(1.8) translateY(-30px)",
+                opacity: 0
+            }
+        ],
+        {
+            duration: 800,
+            easing: "ease-out"
+        }
+    );
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 900);
+
+});
+
+</script>
+
+</body>
+</html>
